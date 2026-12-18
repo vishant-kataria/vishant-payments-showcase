@@ -1,4 +1,4 @@
-![Vishant Payments](docs/showcase/banner.png)
+![Vishant Payments](docs/showcase/banner.jpg)
 
 # Vishant Payments
 
