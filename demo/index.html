@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two coffees · Vishant Payments demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffbef;color:#261f18;font:16px/1.5 system-ui}main{max-width:920px;margin:auto;padding:30px 5%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid;padding-bottom:16px}strong,h1,h2{font-family:Georgia,serif}strong{font-size:21px}small{font-weight:700;letter-spacing:.08em;color:#3047bd}h1{font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.045em;margin:32px 0 12px}em{color:#3047bd}h2{font-size:23px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,output{border:1.5px solid;border-radius:18px;padding:20px;background:#ffe5ca;box-shadow:0 3px #281f17}article+article{background:#e6dffd}b{display:block;font: bold 36px Georgia;margin:14px 0 5px}span{background:#fffaf0;border-radius:24px;padding:4px 10px;font-size:14px}article.paid{background:#cef0da}button{font:600 15px system-ui;border:1px solid #30271d;border-radius:30px;padding:12px 16px;background:white;cursor:pointer}button:hover,button:focus-visible{background:#3047bd;color:white}.actions{display:flex;flex-wrap:wrap;gap:8px}output{display:block;margin-top:20px;background:#fff;font-size:17px}footer{margin-top:24px;font-size:14px}@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:18px}article{padding:14px}small{font-size:11px}}
+</style>
+<main>
+<header><strong>Vishant Payments</strong><small>OFFLINE DEMO</small></header>
+<h1>Two coffees. <em>One receipt.</em></h1>
+<p>Two visitors picked a ₹100 cappuccino. Which order should a ₹100.42 receipt confirm?</p>
+<div class="grid">
+<article><div class="row">Cappuccino · A <span>Pending</span></div><b>₹100.17</b>₹100 + 17 paise</article>
+<article><div class="row">Cappuccino · B <span>Pending</span></div><b>₹100.42</b>₹100 + 42 paise</article>
+</div>
+<h2>Send a sample receipt</h2>
+<div class="actions"><button>₹100.42 · R1</button><button>₹100.17 · R2</button><button>₹100.00 · R3</button><button>Reset</button></div>
+<output aria-live="polite">Pick a receipt, then try the same one again.</output>
+<footer>All orders and receipts are fictional. No network requests or payments. This example isolates amount matching and duplicate handling. A matching amount alone cannot prove payment.</footer>
+</main>
+<script>
+const cards = [...document.querySelectorAll('article')];
+const message = document.querySelector('output');
+const seen = new Set();
+const totals = [10017, 10042]; // integer paise
+const receipts = [10042, 10017, 10000];
+function update(card, paid) {
+  card.classList.toggle('paid', paid);
+  card.querySelector('span').textContent = paid ? 'Confirmed' : 'Pending';
+}
+function play(i) {
+  if (i === receipts.length) {
+    seen.clear();
+    cards.forEach(card => update(card, false));
+    message.textContent = 'Both orders are pending again.';
+    return;
+  }
+  const id = 'R' + (i + 1);
+  if (seen.has(id)) {
+    message.textContent = id + ' already processed. No order changed.';
+    return;
+  }
+  seen.add(id);
+  const match = totals.indexOf(receipts[i]);
+  if (match === -1) {
+    message.textContent = id + ' needs review. Neither order requested exactly ₹100.00.';
+    return;
+  }
+  update(cards[match], true);
+  message.textContent = id + ' matched order ' + 'AB'[match] + '. Only that order changed. Try the same receipt again.';
+}
+document.querySelectorAll('button').forEach((button, i) => button.onclick = () => play(i));
+</script>
+</html>
