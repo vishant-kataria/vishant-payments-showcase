@@ -4,7 +4,7 @@
 
 A self-hosted UPI tip jar for my projects. Visitors choose an amount, pay in their UPI app and come back to see whether the transfer was confirmed.
 
-[Open the live checkout](https://payments.vishant.me/) · [Try the offline demo](#try-the-offline-demo) · [My portfolio](https://vishant.me/portfolio/)
+[☕ Buy me a coffee](https://payments.vishant.me/) — Powered by my own self-hosted UPI payment verification system. · [Try the offline demo](#try-the-offline-demo) · [My portfolio](https://vishant.me/portfolio/)
 
 > The live site accepts real tips. The demo below uses fictional orders and works without a network connection.
 
