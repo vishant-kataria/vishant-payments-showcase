@@ -22,7 +22,7 @@ The amount is a clue. Confirmation still depends on a receipt the service can ve
 
 ![An example receipt for ₹100.42 confirms order B while order A remains pending](docs/showcase/matching.png)
 
-[Download the showcase ZIP](https://github.com/vishant-kataria/vishant-payments-showcase/archive/refs/heads/main.zip), extract it and open **demo/index.html** in a browser. [View the standalone HTML source](demo/index.html).
+[Download the showcase ZIP](https://github.com/vishant-kataria/vishant-payments-showcase/archive/refs/heads/main.zip), extract it and open **demo/index.html** in a browser. Keep the demo folder together so the fonts and artwork load offline. [View the demo source](demo/index.html).
 
 | Try this | What happens |
 | --- | --- |

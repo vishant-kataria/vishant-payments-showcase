@@ -2,15 +2,46 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Two coffees · Vishant Payments demo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fffbef;color:#261f18;font:16px/1.5 system-ui}main{max-width:920px;margin:auto;padding:30px 5%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid;padding-bottom:16px}strong,h1,h2{font-family:Georgia,serif}strong{font-size:21px}small{font-weight:700;letter-spacing:.08em;color:#3047bd}h1{font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.045em;margin:32px 0 12px}em{color:#3047bd}h2{font-size:23px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,output{border:1.5px solid;border-radius:18px;padding:20px;background:#ffe5ca;box-shadow:0 3px #281f17}article+article{background:#e6dffd}b{display:block;font: bold 36px Georgia;margin:14px 0 5px}span{background:#fffaf0;border-radius:24px;padding:4px 10px;font-size:14px}article.paid{background:#cef0da}button{font:600 15px system-ui;border:1px solid #30271d;border-radius:30px;padding:12px 16px;background:white;cursor:pointer}button:hover,button:focus-visible{background:#3047bd;color:white}.actions{display:flex;flex-wrap:wrap;gap:8px}output{display:block;margin-top:20px;background:#fff;font-size:17px}footer{margin-top:24px;font-size:14px}@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:18px}article{padding:14px}small{font-size:11px}}
+@font-face{font-family:Letters;src:url(cormorant-i.woff2);font-style:italic}
+@font-face{font-family:DM;src:url(dm-sans.woff2);font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#fefae9;color:#345b40;font:17px/1.5 DM,sans-serif}
+main{width:90%;max-width:1410px;margin:auto}
+header,.row,strong{display:flex;align-items:center;justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid #bbc5aa}
+strong{gap:10px;font:italic 32px Letters,serif}
+strong img{width:36px}
+small{letter-spacing:.12em;font-size:12px;font-weight:600}
+section{display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;padding:34px 0}
+.scene{width:100%;mask-image:radial-gradient(ellipse 76% 76%,black 64%,transparent 96%)}
+h1{font:italic min(5.15vw,80px)/1.12 Letters,serif;letter-spacing:-.04em;margin:0}
+p{margin:14px 0 24px;max-width:52ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{border:1px solid #bbc5aa;border-radius:8px;padding:16px;font-size:14px}
+.row{font-weight:600;gap:6px;flex-wrap:wrap}
+span{font-size:13px;font-weight:500}
+b{display:block;font-size:clamp(26px,2.65vw,40px);letter-spacing:-.045em;margin:8px 0 0}
+.paid{background:#e9edcf;border-color:#839a72}
+.paid span:before{content:'✓ ';font-weight:700}
+h2{font-size:18px;margin:24px 0 12px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+button{background:#345b40;color:#fefae9;border:none;border-radius:6px;font:600 15px DM;min-height:46px;cursor:pointer}
+button:hover{background:#21452e}
+button:last-child{color:#345b40;text-decoration:underline;text-underline-offset:4px;background:transparent;padding:0 10px}
+button:focus-visible{outline:3px solid #779268;outline-offset:2px}
+output{display:block;min-height:3em;font-size:15px;margin-top:16px}
+footer{border-top:1px solid #bbc5aa;font-size:14px;padding:18px 0 26px}
+@media(max-width:950px){section{grid-template-columns:34% 62%}.actions{grid-template-columns:1fr 1fr}article{padding:12px}}
+@media(max-width:760px){section{display:block;padding:24px 0}.scene{display:none}h1{font-size:9.5vw}strong{font-size:23px;gap:5px}strong img{width:25px}small{font-size:10px;letter-spacing:.05em}header{padding:16px 0}body{font-size:16px}.grid{gap:8px}.row{flex-direction:column;align-items:start}article{font-size:13px;padding:10px}b{font-size:25px}}
 </style>
 <main>
-<header><strong>Vishant Payments</strong><small>OFFLINE DEMO</small></header>
-<h1>Two coffees. <em>One receipt.</em></h1>
-<p>Two visitors picked a ₹100 cappuccino. Which order should a ₹100.42 receipt confirm?</p>
+<header><strong><img alt="" src="crane.webp">Vishant Kataria</strong><small>OFFLINE DEMO</small></header>
+<section><img class="scene" src="home.webp" alt=""><div>
+<h1>Two coffees. One receipt.</h1>
+<p>Two visitors each chose a ₹100 cappuccino. Which order matches a receipt for ₹100.42?</p>
 <div class="grid">
 <article><div class="row">Cappuccino · A <span>Pending</span></div><b>₹100.17</b>₹100 + 17 paise</article>
 <article><div class="row">Cappuccino · B <span>Pending</span></div><b>₹100.42</b>₹100 + 42 paise</article>
@@ -18,6 +49,7 @@
 <h2>Send a sample receipt</h2>
 <div class="actions"><button>₹100.42 · R1</button><button>₹100.17 · R2</button><button>₹100.00 · R3</button><button>Reset</button></div>
 <output aria-live="polite">Pick a receipt, then try the same one again.</output>
+</div></section>
 <footer>All orders and receipts are fictional. No network requests or payments. This example isolates amount matching and duplicate handling. A matching amount alone cannot prove payment.</footer>
 </main>
 <script>
