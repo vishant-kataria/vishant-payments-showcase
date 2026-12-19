@@ -2,17 +2,17 @@
 
 # Vishant Payments
 
-A self-hosted UPI tip jar for my projects. Visitors pick a coffee, pay in their UPI app and come back to see whether the transfer was confirmed.
+A self-hosted UPI tip jar for my projects. Visitors choose an amount, pay in their UPI app and come back to see whether the transfer was confirmed.
 
-[Explore the live menu](https://payments.vishant.me/) · [Try the offline demo](#try-the-offline-demo) · [My portfolio](https://vishant.me/portfolio/)
+[Open the live checkout](https://payments.vishant.me/) · [Try the offline demo](#try-the-offline-demo) · [My portfolio](https://vishant.me/portfolio/)
 
 > The live site accepts real tips. The demo below uses fictional orders and works without a network connection.
 
-![Live coffee menu with three preset amounts, a custom option and an optional email receipt](docs/showcase/screen.jpg)
+![A café window overlooking Mount Fuji beside the ₹50, ₹100, ₹150 and Custom options, with ₹100 selected](docs/showcase/screen.jpg)
 
 ## Why does a ₹100 coffee cost ₹100.42?
 
-Imagine two people choose a cappuccino at the same time. A receipt for ₹100 comes in. Which person should see a confirmation?
+Imagine two people choose ₹100 at the same time. A receipt for ₹100 comes in. Which person should see a confirmation?
 
 I built the checkout to add **1–99 paise** to the selected amount and show the exact total before payment. In this example, one visitor sees ₹100.17 and the other sees ₹100.42. Those extra paise help distinguish the orders without asking either visitor to copy a transaction reference.
 
@@ -33,9 +33,9 @@ The amount is a clue. Confirmation still depends on a receipt the service can ve
 
 I wrote this small simulation specifically for the showcase. It illustrates the decisions using fixed examples in memory. It has no UPI integration, inbox access or connection to the live service.
 
-## From the menu to confirmation
+## From the coffee page to confirmation
 
-**Choose a tip.** Espresso is ₹50, Cappuccino is ₹100 and Iced Latte is ₹150. Custom tips can be any whole amount from ₹10 to ₹5,000. The coffees are symbolic, with no delivery or subscription.
+**Choose a tip.** Choose ₹50, ₹100, ₹150 or **Custom**. Select **Email me a receipt** if you want a confirmation, then choose **Continue to UPI**. Each coffee is a one-time tip.
 
 **Review and pay.** Check the recipient and exact total. On a computer, scan the QR with a phone. On a single device, download the QR and open it from the gallery in a compatible UPI app.
 
